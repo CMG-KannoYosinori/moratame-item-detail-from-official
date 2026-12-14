@@ -6,7 +6,7 @@ description: モラタメLPづくりの工程3。blocks.md で選ばれたブロ
 # 工程3: Figma のデザインカンプ
 
 入力: `blocks.md`（使うブロックと並び、商品の区分、メモ）、`content.md`（文言・素材・トンマナ）、工程0で聞いた Figma の URL
-出力: Figma の「カンプ」ページに `{案件番号} PC 640`・`{案件番号} SP 375`・`メモ（仮・要確認）`。承認後に `projects/{案件番号}/design/{案件番号}-pc.png`・`-sp.png`
+出力: Figma の「カンプ」ページに `{案件番号} PC 640`・`{案件番号} SP 375`・`メモ（仮・要確認）`・`{案件番号} thumbnail 640`・`{案件番号} eyecatch 640`。承認後に `projects/{案件番号}/design/{案件番号}-pc.png`・`-sp.png` と、案件フォルダの一番上の `out/thumbnail.webp`・`out/eyecatch.webp`
 
 ## 決まり（requirements.md 4章）
 
@@ -20,6 +20,10 @@ description: モラタメLPづくりの工程3。blocks.md で選ばれたブロ
 - 文字は画像にせず、編集できるテキストで置く（HTMLでもテキストにする前提）。画像として書き出す部分（KV、構成図、バナーなど）は、フレーム名に「画像で書き出す」と書く。
 - 各セクションのフレーム名は `B02 リード` のように blocks.md の ID と名前にする（テンプレート部品があれば `（-delivering-items）` のように添える）。
 - モラタメのシステムが差し込む部分（今回タメせる商品、送料の注意）はカンプに入れない。
+- **商品画像とアイキャッチ画像も毎回作る**（LP とは別の画像。案件 00003 のフィードバックで、2026-12-14 に管理者が決定）。どちらも **640×640px** のフレームで、カンプと一緒に承認をもらう。
+  - **商品画像:** フレーム名は `{案件番号} thumbnail 640`。対象商品の写真（ブランドサイトのもの）で作る。対象商品が複数あるときは並べて入れる。00003 では文字を入れず、写真だけにした。
+  - **アイキャッチ画像:** フレーム名は `{案件番号} eyecatch 640`。KV をもとに作る。KV が正方形なら、そのまま 640 に縮めてよい（00003 はそうした）。正方形でなければ、KV の写真と文字を 640×640 に並べ直す。KV の文字・表現を変えない。
+  - 背景色のないフレームにしない（書き出したときに灰色の背景が付くため）。
 
 ## 手順
 
@@ -43,7 +47,7 @@ description: モラタメLPづくりの工程3。blocks.md で選ばれたブロ
 
 - [helpers.js](helpers.js) の関数（`T`・`AL`・`IMG`・`svgW`・`svgH`・`triangle`）をスクリプトの先頭に貼り、`H`（imageHash）と `SV`（SVG の node ID）を埋める。
 - `build(pc)` 関数を書き、`build(true)` と `build(false)` を**1回の `use_figma` で**呼ぶ。スクリプトの最初に、同じ名前の既存フレーム（`{案件番号} PC 640` など）を消しておく（何度実行しても同じ結果になるように）。
-- PC は x=0、SP は x=760、メモは x=1200 に置く。
+- PC は x=0、SP は x=760、メモは x=1200 に置く。商品画像とアイキャッチ画像は、メモの右に並べる。カンプを組み直すスクリプトでは消さない（別の `use_figma` で作る）。
 - 背景色はセクションごとに交互に変え、隣り合うセクションの区切りが分かるようにする。
 - 返り値で、フレームの ID・高さ・セクション数を返す。
 
@@ -68,4 +72,8 @@ description: モラタメLPづくりの工程3。blocks.md で選ばれたブロ
 ## 承認されたら
 
 1. `get_screenshot` で PC と SP のフレームを、`maxDimension` にフレームの高さを渡して原寸で取る。返ってきた URL から `curl -fL -o` で `projects/{案件番号}/design/{案件番号}-pc.png`・`{案件番号}-sp.png` に保存する（`.claude/rules/design-comp.md` が読む場所）。
-2. projects/progress.md を更新する（工程3 完了、次は工程4）。
+2. 商品画像とアイキャッチ画像を、**640×640 の等倍**で書き出す。
+   1. `get_screenshot` で `{案件番号} thumbnail 640`・`{案件番号} eyecatch 640` を `maxDimension: 640` で取り、`curl -fL -o` で `projects/{案件番号}/source-images/out/thumbnail.png`・`eyecatch.png` に保存する。`source-images/` の直下に置かないのは、LP の画像をまとめて圧縮したときに `dist/images/` に混ざらないようにするため（00003 で混ざった）。
+   2. 案件フォルダの一番上の `out/` に WebP で書き出す（`python3 tools/compress_images.py projects/{案件番号}/source-images/out --out out --max-width 640`。Windows では `python`）。`out/thumbnail.webp`・`out/eyecatch.webp` ができる。
+   3. `tools/image_size.py` で 640×640 かを確かめる。
+3. projects/progress.md を更新する（工程3 完了、次は工程4）。

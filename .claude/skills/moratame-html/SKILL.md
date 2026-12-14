@@ -91,7 +91,8 @@ python3 tools/compress_images.py projects/{案件番号}/source-images --out pro
    - 横にはみ出していないかは、`w=320` で右端が切れていないかで見る。
    - Chrome がなければ、人に URL を開いてもらい、ブラウザの幅を変えて見てもらう。
 2. **カンプとの比較:** `design/{案件番号}-pc.png`・`-sp.png` と並べて、文言・改行・色・余白・角丸・画像の位置を比べる。
-3. **画像の重さ:** `python3 tools/compress_images.py projects/{案件番号}/dist/images --report` で、1枚 300KB・合計 3MB の目安を超えていないかを見る。使っていない画像が `dist/images/` に残っていないかも見る。
+3. **画像の重さ:** `python3 tools/compress_images.py projects/{案件番号}/dist/images --report` で、1枚 300KB・合計 3MB の目安を超えていないかを見る。使っていない画像が `dist/images/` に残っていないかも見る（商品画像・アイキャッチ画像は `dist/images/` に入れない）。
+   - **商品画像とアイキャッチ画像:** 案件フォルダの一番上の `out/` に `thumbnail.webp`・`eyecatch.webp` があり、どちらも 640×640 か（`tools/image_size.py`）。なければ `figma-comp` の「承認されたら」の手順で書き出す。
 4. **ルール:** `<meta charset>` がない、記号が数値文字参照、クラス名の接頭辞、案件のスタイルが style.css の区切りより下だけ、使っていない送料の注意・部品が残っていない、リンクに `data-role="none"`。
 5. **表現:** content.md の「表現の注意」で載せないとしたものが入っていない。法令の表示が原文どおり。
 6. **リンク:** バナーのリンク先、X 投稿のハッシュタグと文言、YouTube の ID（content.md と同じか。スクリーンショットで動画のサムネイルが出ているか）。
@@ -103,5 +104,6 @@ python3 tools/compress_images.py projects/{案件番号}/source-images --out pro
   - `dist/images/`・`dist/styles/style.css`・（使うなら）`dist/scripts/accordion.2.js` を CDN（`https://image.moratame.net/images/detail/{案件番号}/`）に上げる
   - HTML の画像・CSS・JS のパスを CDN に切り替える
   - `<!-- 商品概要 -->` から `<!--//商品概要 -->` までを CMS に貼る
+  - 案件フォルダの一番上の `out/` にある商品画像（`thumbnail.webp`）とアイキャッチ画像（`eyecatch.webp`）を、モラタメに登録する
 - 作った `projects/{案件番号}/` を、決められた共有の場所に置くよう人に伝える（git を使っていない場合）。
 - このスキルで実際と違ったところ・足りなかったところを、このファイルと requirements.md に反映する（管理者に伝える）。
