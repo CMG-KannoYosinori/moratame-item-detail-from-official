@@ -17,7 +17,7 @@
 
 ## 2. 準備（最初の1回だけ）
 
-Mac でも Windows でも使えます。
+Mac でも Windows でも使えます。Windows の人は、画面ごとの手順を書いた [windows-setup.md](windows-setup.md)（導入マニュアル（Windows））を見てください。
 
 | 入れるもの | Mac | Windows |
 |---|---|---|

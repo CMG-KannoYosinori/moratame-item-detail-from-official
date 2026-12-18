@@ -1,6 +1,6 @@
 # 簡単マニュアル（使う人向け）
 
-案件を1つ作るときの操作の順番です。くわしい説明は [manual.md](manual.md) にあります。
+案件を1つ作るときの操作の順番です。くわしい説明は [manual.md](manual.md) にあります。最初の準備（入れるもの）は [manual.md](manual.md) の「2. 準備」、Windows の人は [windows-setup.md](windows-setup.md) を見てください。
 
 Google Drive の場所: `共有ドライブ/design2/MOD_design/モラタメ商品概要LP_AIエージェント制作`
 
