@@ -36,7 +36,7 @@ description: モラタメLPづくりの工程3。blocks.md で選ばれたブロ
 
 ### 2. 素材を Figma に上げる
 
-1. content.md の素材のうち、使うものを `curl` で `/tmp/{案件番号}_assets/` に取る（ブランドサイトに無い画像は使わない。無ければ文字だけで組む）。
+1. content.md の素材のうち、使うものを一時フォルダ（Mac は `/tmp/{案件番号}_assets/`、Windows は `$env:TEMP` の下など）に取る（`curl`。Windows の PowerShell では `curl.exe`）（ブランドサイトに無い画像は使わない。無ければ文字だけで組む）。
 2. `upload_assets` を `count`（使う数。60まで）と `currentPageId`（素材ページ）で呼ぶ。
 3. 「ファイルのパス<TAB>submitUrl」の対応表を作り、`python3 tools/figma_upload.py 対応表.tsv`（Windows では `python`）で送る（multipart で送るのでファイル名がレイヤー名になる）。
 4. 結果の `imageHash`（PNG/JPG）と `placedOnNodeId`（SVG は編集できるベクターになる）を控える。SVG のノードは `use_figma` で `svg/名前` に名前を付けておく。

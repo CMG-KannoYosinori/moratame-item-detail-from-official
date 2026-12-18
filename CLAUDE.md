@@ -78,7 +78,7 @@
 | すること | 使うもの |
 |---|---|
 | Python を動かす | Mac は `python3`。Windows は `python`（なければ `py`）。最初に `python3 --version` などで、どれが動くか確かめてから使う |
-| コマンド | Bash（Windows の Claude Code では Git Bash）。`cp`・`mkdir -p`・`curl` などはどちらでも使える。Mac だけのコマンド（`sips`、`textutil`、`open` など）は使わない |
+| コマンド | Mac は Bash。Windows は PowerShell（Git for Windows が入っていれば Git Bash も使える。スタッフには入れてもらわない）。スキルの `sh` の例は、PowerShell では PowerShell の書き方に読み替える（`curl` は `curl.exe`）。込み入った処理は Python の標準の機能で書く。Mac だけのコマンド（`sips`、`textutil`、`open` など）は使わない |
 | 画像の大きさを調べる | `tools/image_size.py` |
 | 画像を縮小・圧縮する | `tools/compress_images.py`（Chrome / Edge で動く。Pillow は要らない） |
 | Word・Excel・PowerPoint の文字を読む | `tools/doc_text.py`（Word の変更履歴とコメントも出る） |

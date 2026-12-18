@@ -66,11 +66,13 @@ mkdir -p projects/{案件番号}/revisions/round-{N}/before
 cp -R projects/{案件番号}/dist projects/{案件番号}/revisions/round-{N}/before/
 ```
 
+Windows でコマンドが PowerShell のときは `New-Item -ItemType Directory -Force` と `Copy-Item -Recurse` で同じことをする。
+
 `before/` の使い道:
 
 - **回ごと戻す:** 「第N回を取り消して」→ `round-{N}/before/dist/` を `dist/` に写し戻す（戻す前の `dist/` も、念のため `round-{N}/after-cancel/` などに写しておく）。カンプと blocks.md も、その回の前の状態に戻す。changes.md に「取り消し」と書く。
 - **一部だけ戻す:** 「〇〇だけ第N回の前に戻して」→ `round-{N}/before/dist/` から、そのブロックの HTML・CSS・画像だけを取り出して戻す。
-- **差を確かめる:** `diff -r projects/{案件番号}/revisions/round-{N}/before/dist projects/{案件番号}/dist` で、頼まれたところ以外が変わっていないかを見る。メーカー向けのまとめや「何を変えた？」への答えも、この差から作る。
+- **差を確かめる:** `diff -r projects/{案件番号}/revisions/round-{N}/before/dist projects/{案件番号}/dist` で、頼まれたところ以外が変わっていないかを見る（PowerShell には `diff -r` がないので、Python の `filecmp.dircmp` などで比べる）。メーカー向けのまとめや「何を変えた？」への答えも、この差から作る。
 - **上げ直すファイルの一覧:** 公開後の修正なら、上の差で変わった画像・CSS を、人が CDN に上げ直すファイルとして伝える。
 
 ## 4. 直す
