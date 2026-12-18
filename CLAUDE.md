@@ -82,6 +82,7 @@
 | 画像の大きさを調べる | `tools/image_size.py` |
 | 画像を縮小・圧縮する | `tools/compress_images.py`（Chrome / Edge で動く。Pillow は要らない） |
 | Word・Excel・PowerPoint の文字を読む | `tools/doc_text.py`（Word の変更履歴とコメントも出る） |
+| 素材を Figma に上げる | `tools/figma_upload.py` |
 | HTML のスクリーンショット | `tools/screenshot.py`（Chrome、なければ Edge を自動で探す。Pillow は要らない） |
 | プレビューのサーバー | `tools/wireframe-server.py` |
 

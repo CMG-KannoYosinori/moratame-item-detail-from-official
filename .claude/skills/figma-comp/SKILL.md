@@ -38,7 +38,7 @@ description: モラタメLPづくりの工程3。blocks.md で選ばれたブロ
 
 1. content.md の素材のうち、使うものを `curl` で `/tmp/{案件番号}_assets/` に取る（ブランドサイトに無い画像は使わない。無ければ文字だけで組む）。
 2. `upload_assets` を `count`（使う数。60まで）と `currentPageId`（素材ページ）で呼ぶ。
-3. 「ファイルのパス<TAB>submitUrl」の対応表を作り、`bash tools/figma-upload.sh 対応表.tsv` で送る（multipart で送るのでファイル名がレイヤー名になる）。
+3. 「ファイルのパス<TAB>submitUrl」の対応表を作り、`python3 tools/figma_upload.py 対応表.tsv`（Windows では `python`）で送る（multipart で送るのでファイル名がレイヤー名になる）。
 4. 結果の `imageHash`（PNG/JPG）と `placedOnNodeId`（SVG は編集できるベクターになる）を控える。SVG のノードは `use_figma` で `svg/名前` に名前を付けておく。
 
 **載せない表現が入った素材は使わない**（例: ロゴ文字の画像に「健康維持に役立つ」など効果の表現が入っているもの）。代わりにテキストで組み、メモに書く。

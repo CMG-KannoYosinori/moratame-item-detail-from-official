@@ -93,7 +93,7 @@ Google Drive: 共有ドライブ/design2/MOD_design/モラタメ商品概要LP_A
 │   ├── image_size.py         画像の大きさを調べる
 │   ├── compress_images.py    画像を縮小・圧縮する（Chrome / Edge）
 │   ├── doc_text.py           Word・Excel・PowerPoint の文字を取り出す
-│   ├── figma-upload.sh       素材を Figma に上げる
+│   ├── figma_upload.py       素材を Figma に上げる
 │   ├── make-dist.sh          配布用の zip を作る（配布しない）
 │   ├── publish-dist.sh       できた zip を Google Drive に置く（配布しない）
 │   ├── collect-feedback.sh   各案件フォルダのフィードバックを集める（配布しない）

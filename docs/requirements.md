@@ -292,7 +292,7 @@ out/                            # 案件フォルダの一番上。商品画像�
 | `tools/wireframe/wireframe.js`・`wireframe.css`・`frame.css` | ワイヤーフレームの見た目と動き（全案件で共通） |
 | `tools/wireframe-server.py` | ワイヤーフレームと HTML のプレビュー（`charset=utf-8` を付けて返す）、`blocks.md` への保存 |
 | `tools/preview.html` | HTML を決めた幅（375px・320px など）の iframe で表示する。SP の幅のスクリーンショットに使う |
-| `tools/figma-upload.sh` | 素材を Figma に上げる |
+| `tools/figma_upload.py` | 素材を Figma に上げる |
 | `.claude/skills/figma-comp/helpers.js` | Figma でカンプを組むときの共通の関数 |
 
 ### 10.2 テンプレート: このリポジトリに写す
