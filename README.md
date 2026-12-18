@@ -21,7 +21,7 @@
 
 Mac・Windows のどちらでも動きます。
 
-- Claude Code（Claude のアプリの Code、または VS Code などの拡張機能）。Windows では Git for Windows も必要（Claude Code がコマンドを動かすのに使う）
+- Claude Code（Claude のアプリの Code、または VS Code などの拡張機能）。Windows では Git for Windows は要らない（コマンドは PowerShell で動く。手順は docs/windows-setup.md）
 - Figma のアカウントと、Claude のアカウントへの Figma の接続（claude.ai のコネクタ）
 - Python 3（Mac は最初から入っている。Windows は python.org から入れる）。道具は Python の標準の機能だけで動く
 - Google Chrome または Microsoft Edge（HTML の確認でスクリーンショットを撮るのに使う）

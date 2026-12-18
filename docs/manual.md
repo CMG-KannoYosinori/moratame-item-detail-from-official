@@ -25,7 +25,6 @@ Mac でも Windows でも使えます。Windows の人は、画面ごとの手�
 | Figma | アカウントを用意し、Claude のアカウントに Figma をつなぐ（claude.ai の設定のコネクタから） | 同じ |
 | Google Drive for desktop | 入れて、会社の Google アカウントでログイン。Finder の左に「Google Drive」が出る | 入れて、会社の Google アカウントでログイン。エクスプローラーに「Google Drive」（G: ドライブなど）が出る |
 | Python | 最初から入っている。Claude が初めてコマンドを使うときに「コマンドライン・デベロッパ・ツールをインストールしますか」と聞かれたら「インストール」を押す | [python.org](https://www.python.org/downloads/) から入れる。インストールの最初の画面で **「Add python.exe to PATH」にチェックを入れる** |
-| Git for Windows | 要らない | Claude のアプリの Code（Claude Code）がコマンドを動かすのに使うので入れる（[gitforwindows.org](https://gitforwindows.org/)。設定は最初のままでよい）。git の操作をするわけではありません |
 | ブラウザ | Google Chrome があれば使う（なくてもよい） | Chrome がなくても、最初から入っている Microsoft Edge を使う |
 
 入れ終わったら、Google Drive の `共有ドライブ/design2/MOD_design/モラタメ商品概要LP_AIエージェント制作` が開けることを確かめます。
@@ -207,7 +206,6 @@ HTML を作った後に、メーカーから修正の依頼（戻し）が来る
 | Claude の動きが遅い | 案件フォルダを「オフラインで使用可能」にしてください |
 | Mac から「コマンドライン・デベロッパ・ツール」のインストールを求められた | 「インストール」を押して、終わったら Claude に「続けて」と伝えてください |
 | Windows で「Python が見つからない」と言われた | Python を入れ直し、最初の画面で「Add python.exe to PATH」にチェックを入れてください。入れたら Claude のアプリを開き直します |
-| Windows で、Claude がコマンドを動かせないと言われた | Git for Windows を入れて、Claude のアプリを開き直してください |
 | Windows で、ワイヤーフレームの画面を開くときに「アクセスを許可しますか」と聞かれた | 自分の PC の中だけで使うものなので、「許可」を選んでかまいません |
 
 ## 9. ファイルの場所（参考）

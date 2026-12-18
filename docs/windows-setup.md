@@ -13,7 +13,6 @@ Windows の PC で、モラタメの商品概要 LP づくりのツールを使�
 | 会社の Google アカウント | 共有ドライブ `design2` が見られること |
 | Claude のアカウント | Claude Code が使えるプラン（管理者に確かめてください） |
 | Figma のアカウント | 案件のファイルを編集できること |
-| PC の管理者の権限 | Git for Windows を入れるときに求められます。権限がなければ、社内の PC の担当に頼んでください |
 
 PC は Windows 10（バージョン 1809 以降）か Windows 11 です。
 
@@ -24,11 +23,10 @@ PC は Windows 10（バージョン 1809 以降）か Windows 11 です。
 | 1 | Google ドライブ（パソコン版） | ツールと案件のフォルダを置く |
 | 2 | Claude のアプリ | Claude と話しながら作業する |
 | 3 | Figma のコネクタ | Claude が Figma にデザインを作る |
-| 4 | Git for Windows | Claude がコマンドを動かす |
-| 5 | Python | ワイヤーフレームの画面・画像の圧縮・スクリーンショットの道具を動かす |
-| 6 | （確かめる）ブラウザ | 画面を見る。Microsoft Edge が最初から入っているので、入れるものはありません |
+| 4 | Python | ワイヤーフレームの画面・画像の圧縮・スクリーンショット・Figma への素材の送信の道具を動かす |
+| — | ブラウザ | 画面を見る。Microsoft Edge が最初から入っているので、入れるものはありません |
 
-git や GitHub の操作をすることはありません。Git for Windows は、Claude がコマンドを動かすためだけに使います。
+Git（Git for Windows）は要りません。Claude は Windows に最初から入っている PowerShell でコマンドを動かします。git や GitHub の操作をすることもありません。PC の管理者の権限も、ふつうは要りません。
 
 ## 1. Google ドライブ（パソコン版）
 
@@ -58,16 +56,7 @@ Claude が Figma にデザインを作れるように、Claude のアカウン�
 
 すでに Mac などでつないでいれば、同じアカウントなのでこの手順は要りません。
 
-## 4. Git for Windows
-
-1. [https://git-scm.com/downloads/win](https://git-scm.com/downloads/win) を開き、「Click here to download」を押します（PC が ARM の場合は ARM64 版を選びます。分からなければ、押して出てきたものでかまいません）。
-2. ダウンロードしたファイルを開きます。「このアプリがデバイスに変更を加えることを許可しますか」と聞かれたら「はい」を押します。
-3. 設定は**すべて最初のまま**で、「Next」を押し続け、最後に「Install」を押します。
-4. 「Finish」を押して終わります。
-
-> Git for Windows がなくても Claude のアプリは動きますが、このツールの手順はコマンド（Bash）で書いてあるので、必ず入れてください。
-
-## 5. Python
+## 4. Python
 
 1. [https://www.python.org/downloads/windows/](https://www.python.org/downloads/windows/) を開きます。
    - python.org のトップページの大きなボタンからではなく、この Windows のページから選んでください（入れ方の画面が、下の説明と違うものになるため）。
@@ -79,11 +68,11 @@ Claude が Figma にデザインを作れるように、Claude のアカウン�
 5. 最後の画面に **「Disable path length limit」** が出たら押します（長いファイルの場所を扱えるようにする設定です。管理者の権限を求められて許可できなければ、押さなくてかまいません）。
 6. 「Close」を押して終わります。
 
-## 6. PC を再起動する
+## 5. PC を再起動する
 
-Git for Windows と Python を入れたら、**PC を再起動します。** 再起動しないと、Claude のアプリが新しく入れたものを見つけられないことがあります。
+Python を入れたら、**PC を再起動します。** 再起動しないと、Claude のアプリが新しく入れたものを見つけられないことがあります。
 
-## 7. 動くか確かめる
+## 6. 動くか確かめる
 
 デスクトップで、ツールが動くか試します。確かめたら、このフォルダは消してかまいません。
 
@@ -93,7 +82,7 @@ Git for Windows と Python を入れたら、**PC を再起動します。** 再
 4. 入力欄に次の文を貼り付けて送ります。
 
    ```
-   Windows の準備ができているか確かめて。Python が動くか、Bash のコマンドが動くか、ワイヤーフレームのサーバー（tools/wireframe-server.py）が起動できるか、スクリーンショットの道具（tools/screenshot.py）が Chrome か Edge を見つけられるかを試して、結果を表にして教えて。試しに起動したサーバーは最後に止めて。
+   Windows の準備ができているか確かめて。Python が動くか、ワイヤーフレームのサーバー（tools/wireframe-server.py）が起動できるか、スクリーンショットの道具（tools/screenshot.py）が Chrome か Edge を見つけられるかを試して、結果を表にして教えて。試しに起動したサーバーは最後に止めて。
    ```
 
 5. 「このコマンドを実行してよいか」と聞かれたら、許可します。
@@ -101,7 +90,7 @@ Git for Windows と Python を入れたら、**PC を再起動します。** 再
 
 うまくいかないところがあれば、下の「困ったとき」を見てください。それでも直らなければ、そのまま Claude に「フィードバック: Windows の準備で〇〇が動かなかった」と言い、管理者に知らせてください。
 
-## 8. Windows で使うときの注意
+## 7. Windows で使うときの注意
 
 | こと | 説明 |
 |---|---|
@@ -114,14 +103,13 @@ Git for Windows と Python を入れたら、**PC を再起動します。** 再
 | 保存のショートカット | ワイヤーフレームの画面では Ctrl+S で保存できます（マニュアルの ⌘+S は Mac の場合です） |
 | ブランドサイトを保存して渡すとき | ブラウザで Ctrl+S を押して保存したファイルを渡します |
 
-## 9. 困ったとき
+## 8. 困ったとき
 
 | こんなとき | どうする |
 |---|---|
 | 「Python が見つからない」と言われた | Python を入れ直し、最初の画面で「Add python.exe to PATH」にチェックを入れます。入れたら PC を再起動します |
-| `python` を動かすと Microsoft Store が開く、または「Python was not found; run without arguments to install from the Microsoft Store」と出る | Python が入っていないか、PATH に入っていません。上の手順5で入れ直します。入れても直らないときは、Windows の「設定」→「アプリ」→「アプリの詳細設定」→「アプリ実行エイリアス」で、「アプリ インストーラー」の `python.exe` と `python3.exe` をオフにします |
-| Claude がコマンドを動かせない、Bash が見つからないと言われた | Git for Windows を入れて、PC を再起動します |
-| Git for Windows や Python を入れたのに、Claude が見つけられない | PC を再起動します |
+| `python` を動かすと Microsoft Store が開く、または「Python was not found; run without arguments to install from the Microsoft Store」と出る | Python が入っていないか、PATH に入っていません。上の手順4で入れ直します。入れても直らないときは、Windows の「設定」→「アプリ」→「アプリの詳細設定」→「アプリ実行エイリアス」で、「アプリ インストーラー」の `python.exe` と `python3.exe` をオフにします |
+| Python を入れたのに、Claude が見つけられない | PC を再起動します |
 | ワイヤーフレームの画面を開くときに「アクセスを許可しますか」と聞かれた | 自分の PC の中だけで使うものなので、「許可」を選んでかまいません |
 | 「ファイル名が長すぎる」「パスが見つからない」と出る | 案件フォルダの商品名を短くします（Claude のアプリを閉じてから変えます）。直らなければ管理者に知らせてください |
 | 共有ドライブが見えない | Google ドライブ（パソコン版）に会社のアカウントでログインしているか確かめます。それでも見えなければ、共有ドライブ `design2` に入れてもらうよう管理者に頼みます |
