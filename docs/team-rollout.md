@@ -79,7 +79,7 @@
 | ワイヤーフレームで選んで保存 | 各ブロックにチェックボックスとメモ欄を付け、「保存」で `blocks.md` に書き込めるようにする。ブラウザだけではファイルに書き込めないので、表示と保存をする小さなサーバー（エージェントが起動する）を用意する。Live Server も不要になる | 済（`tools/wireframe-server.py`。99901で動作確認済み。今後の案件のワイヤーフレームにも同じ仕組みを入れる） |
 | テンプレートの持ち方 | サブモジュールをやめ、必要な部分を `template/` に写す。SCSS をやめ CSS だけで運用する | 済（`template/SOURCE.md`、`tools/update-template.sh`） |
 | 配る zip | 管理者の案件・`.git`・管理者向けの文書を外した zip を作る | 済（`tools/make-dist.sh`） |
-| メンバーのPC | Mac・Windows。Claude アプリ、Figma のアカウントと connector の接続、Google Drive for desktop、Python（Windows は python.org から）、Windows は Git for Windows。Chrome か Edge | 未着手（必要なものは [admin.md](./admin.md) と [manual.md](./manual.md) に書いた）。**Windows では実機で未確認** |
+| メンバーのPC | Mac・Windows。Claude アプリ、Figma のアカウントと connector の接続、Google Drive for desktop、Python（Windows は python.org から）、Windows は Git for Windows。Chrome か Edge | 未着手（必要なものは [admin.md](./admin.md) と [manual.md](./manual.md) に書いた）。**Windows では実機で未確認**。Windows の導入手順と動作の確かめ方は [windows-setup.md](./windows-setup.md) に書いた（最初の Windows の人で試す） |
 | 共有の場所 | Google Drive の `共有ドライブ/design2/MOD_design/モラタメ商品概要LP_AIエージェント制作`。`01_エージェント最新版/` に最新の zip、`02_案件ごとの作業フォルダ/` に案件ごとの作業フォルダ（`案件番号_商品名`） | 済（フォルダ作成済み） |
 | 手順書 | メンバー向けに1枚。スクリーンショット中心の「はじめてガイド」 | 文章版を作成（[manual.md](./manual.md)）。スクリーンショットはまだ |
 
